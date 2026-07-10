@@ -1,0 +1,439 @@
+---
+import NotoSansJpHead from "@/components/common/NotoSansJpHead.astro";
+import XmlIcon from "@/components/xml/XmlIcon.astro";
+import "@/styles/xml-home.css";
+
+interface Props {
+  canonicalPath?: string;
+}
+
+const { canonicalPath = "/" } = Astro.props;
+const siteUrl = "https://xml.aiboux.com";
+const canonicalUrl = new URL(canonicalPath, `${siteUrl}/`).toString();
+
+const features = [
+  {
+    icon: "archive",
+    title: "ZIPのまま対応",
+    description: "e-Govで取得したZIPを、そのまま読み込み可能。解凍は不要です。",
+  },
+  {
+    icon: "languages",
+    title: "文字化け対策",
+    description: "XML宣言とBOMを確認し、文字コードを自動判定します。",
+  },
+  {
+    icon: "printer",
+    title: "印刷最適化",
+    description: "印刷に適したレイアウトで表示し、きれいに出力できます。",
+  },
+  {
+    icon: "monitor",
+    title: "完全クライアントサイド",
+    description: "変換処理はすべてPC内で完結。外部サーバーへ送信されません。",
+  },
+  {
+    icon: "shield",
+    title: "安全化処理",
+    description: "外部DTD参照や危険な要素を除去し、安全にXMLを表示します。",
+  },
+  {
+    icon: "layers",
+    title: "複数文書対応",
+    description: "ZIP内の複数XMLを検出し、文書を切り替えて閲覧できます。",
+  },
+  {
+    icon: "file-output",
+    title: "印刷 / PDF",
+    description: "表示した公文書を、そのまま印刷・PDF保存できます。",
+  },
+  {
+    icon: "gift",
+    title: "無料",
+    description: "すべての機能を無料で利用可能。会員登録も不要です。",
+  },
+] as const;
+
+const safetyItems = [
+  {
+    icon: "monitor",
+    title: "完全クライアントサイド",
+    description: "変換・表示処理はすべてブラウザ内で完結し、外部送信を行いません。",
+  },
+  {
+    icon: "shield-x",
+    title: "外部DTD参照を削除",
+    description: "不要な外部参照を無効化し、XXEなどのリスクを抑えます。",
+  },
+  {
+    icon: "code",
+    title: "変換結果の安全化",
+    description: "script、iframe、イベント属性などを除去して表示します。",
+  },
+  {
+    icon: "cloud",
+    title: "静的ホスティング対応",
+    description: "DBやファイル送信APIを使わず、静的サイトとして安全に運用できます。",
+  },
+] as const;
+
+const guides = [
+  {
+    label: "初心者向け",
+    tone: "blue",
+    visual: "open",
+    title: "e-Gov XMLの開き方",
+    description: "ZIPの取得からブラウザでの表示まで、迷わない手順を解説。",
+    href: `${siteUrl}/guide/open-egov-xml/`,
+  },
+  {
+    label: "トラブル対策",
+    tone: "green",
+    visual: "mojibake",
+    title: "文字化けする理由",
+    description: "Shift_JIS、UTF-8、XML宣言など、原因と対策を整理。",
+    href: `${siteUrl}/mojibake/`,
+  },
+  {
+    label: "実践ガイド",
+    tone: "blue",
+    visual: "xslt",
+    title: "XMLとXSLをブラウザ表示",
+    description: "XMLとXSLの関係と、XSLT変換の仕組みをやさしく解説。",
+    href: `${siteUrl}/guide/xml-xsl-browser/`,
+  },
+  {
+    label: "出力ガイド",
+    tone: "purple",
+    visual: "pdf",
+    title: "PDF保存・印刷",
+    description: "公文書をきれいに印刷・PDF保存するためのポイント。",
+    href: `${siteUrl}/guide/print-pdf/`,
+  },
+] as const;
+
+const faqs = [
+  {
+    question: "ZIPのまま読み込めますか？",
+    answer: "はい。e-Govから取得したZIPを選択すると、ZIP内のXMLとXSLをブラウザ内で検出して表示します。",
+  },
+  {
+    question: "ファイルはサーバーへ送信されますか？",
+    answer: "送信されません。ZIP展開、文字コード判定、XSLT変換はすべてお使いのブラウザ内で実行されます。",
+  },
+  {
+    question: "XMLとXSLを別々に選択しても使えますか？",
+    answer: "使えます。展開済みの場合は、表示したいXMLと対応するXSLまたはXSLTを同時に選択してください。",
+  },
+  {
+    question: "印刷やPDF保存はできますか？",
+    answer: "できます。変換後の公文書部分だけを、ブラウザの印刷機能から印刷またはPDF保存できます。",
+  },
+] as const;
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <NotoSansJpHead />
+    <title>aiboux XML | e-Govの電子申請・公文書XMLを無料でHTML表示</title>
+    <meta
+      name="description"
+      content="e-Govから取得したZIP、XML、XSLをブラウザ内だけでHTML表示する無料ツール。ファイルを外部サーバーへ送信せず、印刷・PDF保存にも対応します。"
+    />
+    <meta name="theme-color" content="#075ed8" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="aiboux XML" />
+    <meta property="og:title" content="aiboux XML | e-Gov XMLをZIPのままHTML表示" />
+    <meta
+      property="og:description"
+      content="変換処理はPC内で完結。個人情報を外部へ送信せず、公文書をそのまま印刷・PDF保存できます。"
+    />
+    <meta property="og:url" content={canonicalUrl} />
+  </head>
+  <body class="xml-page">
+    <a class="xml-skip-link" href="#xml-main">本文へ移動</a>
+
+    <header class="xml-header">
+      <div class="xml-container xml-header__inner">
+        <a class="xml-logo" href={siteUrl} aria-label="aiboux XML トップページ">
+          <span>aiboux</span><strong>XML</strong>
+        </a>
+
+        <nav class="xml-nav" aria-label="メインナビゲーション">
+          <a href="#features">特徴</a>
+          <a href="#guides">使い方</a>
+          <a href={`${siteUrl}/mojibake/`}>文字化け対策</a>
+          <a href="#security">安全性</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <a class="xml-header__cta" href={`${siteUrl}/viewer/`}>
+          無料で表示する
+          <XmlIcon name="arrow-right" size={16} />
+        </a>
+
+        <details class="xml-mobile-menu">
+          <summary aria-label="メニューを開く">
+            <span></span><span></span><span></span>
+          </summary>
+          <nav aria-label="モバイルナビゲーション">
+            <a href="#features">特徴</a>
+            <a href="#guides">使い方</a>
+            <a href={`${siteUrl}/mojibake/`}>文字化け対策</a>
+            <a href="#security">安全性</a>
+            <a href="#faq">FAQ</a>
+            <a class="xml-mobile-menu__cta" href={`${siteUrl}/viewer/`}>無料で表示する</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="xml-main">
+      <section class="xml-hero">
+        <div class="xml-container xml-hero__grid">
+          <div class="xml-hero__copy">
+            <p class="xml-eyebrow">無料・登録不要・ブラウザ完結</p>
+            <h1>
+              e-Govの電子申請・公文書XMLを、<br />
+              ZIPのままブラウザでHTML表示。
+            </h1>
+            <p class="xml-hero__lead">
+              XML、XSL、ZIPを選ぶだけ。変換処理はお使いのPC内で完結し、表示した公文書はそのまま印刷・PDF保存できます。個人情報は外部サーバーへ送信されません。
+            </p>
+
+            <div class="xml-hero__actions">
+              <a class="xml-button xml-button--primary" href={`${siteUrl}/viewer/`}>
+                <XmlIcon name="upload" size={21} />
+                無料で表示する
+              </a>
+              <a class="xml-button xml-button--secondary" href={`${siteUrl}/guide/`}>
+                <XmlIcon name="book" size={21} />
+                ガイドを見る
+              </a>
+            </div>
+
+            <ul class="xml-trust-list" aria-label="サービスの特徴">
+              <li><XmlIcon name="shield-check" size={18} />完全クライアントサイド</li>
+              <li><XmlIcon name="lock" size={18} />外部送信なし</li>
+              <li><XmlIcon name="check-circle" size={18} />無料・登録不要</li>
+            </ul>
+          </div>
+
+          <div class="xml-viewer" aria-label="XMLビューアの画面イメージ">
+            <div class="xml-viewer__sidebar">
+              <div class="xml-viewer__heading">
+                <span>ファイルを選択</span>
+                <span class="xml-info">i</span>
+              </div>
+
+              <a class="xml-dropzone" href={`${siteUrl}/viewer/`}>
+                <span class="xml-dropzone__icon"><XmlIcon name="upload" size={30} /></span>
+                <strong>ここにファイルを<br />ドラッグ＆ドロップ</strong>
+                <small>または</small>
+                <span>ファイルを選択</span>
+              </a>
+
+              <p class="xml-mini-label">対応ファイル</p>
+              <div class="xml-file-list">
+                <div class="xml-file-item">
+                  <span class="xml-file-badge xml-file-badge--zip">ZIP</span>
+                  <span><strong>ZIP（推奨）</strong><small>e-Gov形式のZIPファイル</small></span>
+                  <em>推奨</em>
+                </div>
+                <div class="xml-file-item">
+                  <span class="xml-file-badge xml-file-badge--xml">XML</span>
+                  <span><strong>XML</strong><small>.xml ファイル</small></span>
+                </div>
+                <div class="xml-file-item">
+                  <span class="xml-file-badge xml-file-badge--xsl">XSL</span>
+                  <span><strong>XSL / XSLT</strong><small>.xsl / .xslt ファイル</small></span>
+                </div>
+              </div>
+
+              <p class="xml-mini-label">オプション</p>
+              <label class="xml-option"><input type="checkbox" checked disabled />外部DTD参照を無効化（推奨）</label>
+              <label class="xml-option"><input type="checkbox" checked disabled />出力を安全化して表示（推奨）</label>
+              <span class="xml-detail-link">詳細設定⌄</span>
+            </div>
+
+            <div class="xml-viewer__preview">
+              <div class="xml-viewer__heading">プレビュー</div>
+              <div class="xml-toolbar">
+                <span class="xml-page-count">1</span>
+                <span>/ 3</span>
+                <i></i>
+                <button type="button" aria-label="縮小">−</button>
+                <strong>100%</strong>
+                <button type="button" aria-label="拡大">＋</button>
+                <span class="xml-toolbar__spacer"></span>
+                <button type="button" aria-label="印刷"><XmlIcon name="printer" size={15} /></button>
+                <button type="button" aria-label="保存"><XmlIcon name="file-output" size={15} /></button>
+                <button type="button" aria-label="その他">⋮</button>
+              </div>
+
+              <div class="xml-paper-wrap">
+                <article class="xml-paper">
+                  <p class="xml-paper__date">令和6年5月20日</p>
+                  <p class="xml-paper__recipient">○○○○庁</p>
+                  <h2>委 任 状</h2>
+                  <p>私は、下記の者を代理人と定め、次の権限を委任します。</p>
+                  <p class="xml-paper__center">記</p>
+                  <table>
+                    <tbody>
+                      <tr><th rowspan="3">委任者<br />（本人）</th><th>住所</th><td>東京都千代田区霞が関1-2-2</td></tr>
+                      <tr><th>氏名</th><td>山田 太郎</td></tr>
+                      <tr><th>生年月日</th><td>昭和60年1月1日</td></tr>
+                      <tr><th rowspan="3">代理人</th><th>住所</th><td>東京都新宿区西新宿2-8-1</td></tr>
+                      <tr><th>氏名</th><td>鈴木 花子</td></tr>
+                      <tr><th>生年月日</th><td>昭和62年3月3日</td></tr>
+                      <tr><th>委任事項</th><td colspan="2">各種届出・申請に関する一切の件</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="xml-paper__end">以上</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="xml-section xml-section--features">
+        <div class="xml-container">
+          <h2 class="xml-visually-hidden">aiboux XMLの特徴</h2>
+          <div class="xml-feature-grid">
+            {features.map((feature) => (
+              <article class="xml-feature-card">
+                <span class="xml-feature-card__icon"><XmlIcon name={feature.icon} size={35} /></span>
+                <div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="xml-section xml-section--content">
+        <div class="xml-container xml-content-grid">
+          <article class="xml-safety-panel">
+            <div class="xml-section-heading xml-section-heading--inline">
+              <div>
+                <p class="xml-section-kicker">PRIVACY &amp; SECURITY</p>
+                <h2>安全性を前提にしたXMLビューア</h2>
+              </div>
+              <span class="xml-watermark"><XmlIcon name="shield-check" size={86} /></span>
+            </div>
+
+            <div class="xml-safety-grid">
+              {safetyItems.map((item) => (
+                <div class="xml-safety-item">
+                  <span><XmlIcon name={item.icon} size={27} /></span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <aside id="faq" class="xml-faq-panel">
+            <div class="xml-section-heading">
+              <p class="xml-section-kicker">FAQ</p>
+              <h2>よくあるご質問</h2>
+            </div>
+            <div class="xml-faq-list">
+              {faqs.map((faq) => (
+                <details>
+                  <summary>{faq.question}<span>⌄</span></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+            <a class="xml-text-link" href={`${siteUrl}/#faq`}>
+              FAQ一覧を見る <XmlIcon name="arrow-right" size={15} />
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="guides" class="xml-section xml-section--guides">
+        <div class="xml-container">
+          <div class="xml-section-heading xml-section-heading--row">
+            <div>
+              <p class="xml-section-kicker">GUIDE</p>
+              <h2>e-Gov XMLガイド</h2>
+            </div>
+            <a class="xml-text-link" href={`${siteUrl}/guide/`}>
+              すべて見る <XmlIcon name="arrow-right" size={15} />
+            </a>
+          </div>
+
+          <div class="xml-guide-grid">
+            {guides.map((guide) => (
+              <a class="xml-guide-card" href={guide.href}>
+                <div class={`xml-guide-visual xml-guide-visual--${guide.visual}`} aria-hidden="true">
+                  {guide.visual === "open" ? (
+                    <>
+                      <span class="xml-folder-shape"></span>
+                      <span class="xml-zip-shape">ZIP</span>
+                    </>
+                  ) : guide.visual === "mojibake" ? (
+                    <><b>Aあ</b><i>?</i><i>?</i><i>?</i></>
+                  ) : guide.visual === "xslt" ? (
+                    <><span>XML</span><span>XSL</span><strong>→</strong><em>HTML</em></>
+                  ) : (
+                    <><XmlIcon name="printer" size={40} /><strong>→</strong><span>PDF</span></>
+                  )}
+                </div>
+                <div class="xml-guide-card__body">
+                  <span class={`xml-tag xml-tag--${guide.tone}`}>{guide.label}</span>
+                  <h3>{guide.title}</h3>
+                  <p>{guide.description}</p>
+                  <span class="xml-guide-card__more">続きを読む <XmlIcon name="arrow-right" size={14} /></span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="xml-footer">
+      <div class="xml-container xml-footer__grid">
+        <div class="xml-footer__brand">
+          <a class="xml-logo xml-logo--footer" href={siteUrl}><span>aiboux</span><strong>XML</strong></a>
+          <p>e-Govから取得したZIP、XML、XSLをブラウザ内だけでHTML表示する無料ツールです。</p>
+        </div>
+
+        <div class="xml-footer__column">
+          <h2>サービス</h2>
+          <a href="#features">特徴</a>
+          <a href={`${siteUrl}/guide/`}>使い方</a>
+          <a href={`${siteUrl}/mojibake/`}>文字化け対策</a>
+        </div>
+        <div class="xml-footer__column">
+          <h2>サポート</h2>
+          <a href="#security">安全性</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://aiboux.com/contact">お問い合わせ</a>
+        </div>
+        <div class="xml-footer__column">
+          <h2>その他</h2>
+          <a href={`${siteUrl}/privacy/`}>プライバシーポリシー</a>
+          <a href={`${siteUrl}/terms/`}>利用規約</a>
+          <a href="https://aiboux.com">サイトについて</a>
+        </div>
+
+        <div class="xml-footer__meta">
+          <p>© 2026 aiboux. All rights reserved.</p>
+          <span><XmlIcon name="shield-check" size={21} />安心・安全にご利用いただけます</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
